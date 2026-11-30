@@ -1,0 +1,32 @@
+# Engine Roadmap & personal notes
+[Rr]oadmap.md
+ROADMAP.md
+
+# Tests
+tests/
+
+# Build artifacts & executables
+build/
+bin/
+obj/
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.a
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile.cmake
+
+# IDE & Editor files
+.vscode/
+.vs/
+*.sln
+*.vcxproj*
+.idea/
