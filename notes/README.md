@@ -22,6 +22,11 @@ Personal, detailed study notes documenting every concept, mathematical trick, C+
    - Reference ray-casters (`attacks_on_the_fly`) & including the first blocker
    - Magic multiplication (`(occ * magic) >> shift`), constructive vs. destructive collisions
    - `XorShift64` sparse PRNG search, epoch stamping & $O(1)$ lookup tables (`2.25 MB` static storage)
+4. **[Phase 4: Board State, FEN & Move Representation](phase4-board-and-moves.md)**
+   - 16-bit packed `Move` (`from`, `to`, clever 4-bit `MoveFlag` layout, `MOVE_NONE`)
+   - Zero-allocation stack `MoveList` (`516` bytes, `256` cap vs. 218 max legal moves, `assert` & `-DNDEBUG`)
+   - Hybrid `Board` (`pieces_[12]` + occupancy caches + `mailbox_[64]`) & `is_square_attacked`
+   - FEN parser (`load_fen`) & serializer (`to_fen`)
 
 ---
 
@@ -32,3 +37,5 @@ Personal, detailed study notes documenting every concept, mathematical trick, C+
 | [`include/types.h`](../include/types.h) | Core enums & LERF geometry | `Bitboard`, `Color`, `PieceType`, `Piece`, `Square`, `make_square`, `square_file`, `square_rank` |
 | [`include/bitboard.h`](../include/bitboard.h) | 64-bit primitives & debugger | `square_bb`, `get_bit`, `set_bit`, `clear_bit`, `toggle_bit`, `count_bits`, `get_lsb`, `pop_lsb`, `print_bitboard` |
 | [`include/attacks.h`](../include/attacks.h) | Compile-time Leapers & Magic Sliders | `knight_attacks`, `king_attacks`, `pawn_attacks`, `rook_attacks`, `bishop_attacks`, `queen_attacks` |
+| [`include/move.h`](../include/move.h) | 2-byte `Move` & stack `MoveList` | `MoveFlag`, `Move`, `MOVE_NONE`, `MoveList` |
+| [`include/board.h`](../include/board.h) | Hybrid board state, attacks & FEN | `CastlingRight`, `STARTPOS_FEN`, `Board`, `is_square_attacked`, `is_in_check`, `load_fen`, `to_fen` |
