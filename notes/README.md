@@ -1,0 +1,34 @@
+# NikaruHakamura — Engine Study Notes
+
+Personal, detailed study notes documenting every concept, mathematical trick, C++20 technique, and architectural decision built across each phase of **NikaruHakamura**.
+
+---
+
+## Table of Contents
+
+1. **[Phase 1: Bitboards & Bitwise Math](phase1-bitboards.md)**
+   - Core types (`Color`, `PieceType`, `Piece`, `Square`), `_NB` convention, `static_cast`
+   - LERF board mapping, `make_square` / `square_file` / `square_rank`
+   - Bitwise primitives, `1ULL` rule, `#pragma once`, C++20 intrinsics (`std::popcount`, `std::countr_zero`)
+   - Kernighan's `pop_lsb` trick (`bb &= bb - 1`) & ASCII terminal board printer
+2. **[Phase 2: Leaper Attacks (Knights, Kings, Pawns)](phase2-leaper-attacks.md)**
+   - Leapers vs. Sliders & compile-time (`consteval`) lookup tables
+   - `bb << 8` (bit-position shift) vs. `r << 3` (integer multiplication)
+   - File-wrap protection masks (`NOT_A_FILE`, `NOT_H_FILE`, `NOT_AB_FILE`, `NOT_GH_FILE`), `&` vs. `|=`
+   - King 3-wide horizontal strip trick & Pawn reverse-attack symmetry
+   - Time & Space Complexity analysis
+3. **[Phase 3: Sliding Piece Attacks (Magic Bitboards)](phase3-magic-bitboards.md)**
+   - Blocker masks & why outer ray endpoints drop out ($2^{14} \to 2^{10}$)
+   - Reference ray-casters (`attacks_on_the_fly`) & including the first blocker
+   - Magic multiplication (`(occ * magic) >> shift`), constructive vs. destructive collisions
+   - `XorShift64` sparse PRNG search, epoch stamping & $O(1)$ lookup tables (`2.25 MB` static storage)
+
+---
+
+## Implemented Engine Modules So Far
+
+| File | Responsibility | Key Exports |
+| :--- | :--- | :--- |
+| [`include/types.h`](../include/types.h) | Core enums & LERF geometry | `Bitboard`, `Color`, `PieceType`, `Piece`, `Square`, `make_square`, `square_file`, `square_rank` |
+| [`include/bitboard.h`](../include/bitboard.h) | 64-bit primitives & debugger | `square_bb`, `get_bit`, `set_bit`, `clear_bit`, `toggle_bit`, `count_bits`, `get_lsb`, `pop_lsb`, `print_bitboard` |
+| [`include/attacks.h`](../include/attacks.h) | Compile-time Leapers & Magic Sliders | `knight_attacks`, `king_attacks`, `pawn_attacks`, `rook_attacks`, `bishop_attacks`, `queen_attacks` |
