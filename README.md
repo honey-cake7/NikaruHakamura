@@ -66,11 +66,13 @@ NikaruHakamura/
 **Prerequisites**: GCC/G++ (C++20) or Clang, GNU Make or CMake.
 
 ### Build with Make
+On Windows with WinLibs/MinGW-w64, the command is `mingw32-make`:
 ```powershell
-make release    # Optimized build (-O3 -march=native -flto)
-make debug      # Debug symbols build (-g -O0)
-make clean      # Remove build artifacts
+mingw32-make release    # Optimized build (-O3 -march=native -flto) -> build/nikaru.exe
+mingw32-make debug      # Debug symbols build (-g -O0) -> build/nikaru-debug.exe
+mingw32-make clean      # Remove build artifacts
 ```
+On Linux or macOS, use `make` with the same targets.
 
 ### Compiling Standalone Unit Tests
 ```powershell
