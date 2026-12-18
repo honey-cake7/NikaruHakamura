@@ -23,6 +23,23 @@ A modern, zero-heap-allocation bitboard chess engine built from scratch in **C++
   - `pop_lsb`: $O(1)$ destructive LSB extraction using Brian Kernighan's trick (`bb &= bb - 1`).
 - **Visual Bitboard Debugger**: `bitboard_to_str` and `print_bitboard` render any 64-bit bitboard as an $8 \times 8$ ASCII board (Rank 8 down to Rank 1) with hex summary.
 
+### 3. Attack Generation ([`include/attacks.h`](include/attacks.h))
+- **Leapers**: Compile-time (`consteval`) Knight, King, and Pawn attack tables.
+- **Sliders**: Magic Bitboards giving $O(1)$ `rook_attacks`, `bishop_attacks`, and `queen_attacks` from ~2.25 MB of static tables.
+
+### 4. Moves ([`include/move.h`](include/move.h))
+- **`Move`**: Packed into 16 bits (`from`, `to`, 4-bit `MoveFlag`), with UCI output.
+- **`MoveList`**: Fixed-size stack container for up to 256 moves, with no heap allocation.
+
+### 5. Board State ([`include/board.h`](include/board.h))
+- **Hybrid Representation**: 12 piece bitboards, occupancy caches, and a 64-square mailbox kept in sync.
+- **Attack Queries & FEN**: `is_square_attacked`, `is_in_check`, `load_fen`, and `to_fen`.
+- **Make / Unmake**: `make_move()` plays any pseudo-legal move and reports its legality; `unmake_move()` restores the exact previous state from a 16-byte `UndoInfo`.
+
+### 6. Zobrist Hashing ([`include/zobrist.h`](include/zobrist.h))
+- **Compile-Time Keys**: 792 fixed random 64-bit keys for pieces, castling rights, en passant file, and side to move.
+- **Incremental Hash**: `Board::hash()` is updated with a few XORs per move instead of rescanning the board.
+
 ---
 
 ## Project Structure
@@ -33,7 +50,12 @@ NikaruHakamura/
 ├── Makefile             # GNU Make targets (release / debug / clean)
 ├── include/
 │   ├── types.h          # Core chess types & LERF square geometry
-│   └── bitboard.h       # Bitboard operations, C++20 intrinsics & ASCII visualizer
+│   ├── bitboard.h       # Bitboard operations, C++20 intrinsics & ASCII visualizer
+│   ├── attacks.h        # Leaper tables & Magic Bitboard slider attacks
+│   ├── move.h           # 16-bit Move & stack MoveList
+│   ├── zobrist.h        # Compile-time Zobrist hash keys
+│   └── board.h          # Board state, FEN, make_move / unmake_move
+├── notes/               # Detailed study notes for each phase
 └── src/                 # Engine source files
 ```
 

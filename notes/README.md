@@ -27,6 +27,11 @@ Personal, detailed study notes documenting every concept, mathematical trick, C+
    - Zero-allocation stack `MoveList` (`516` bytes, `256` cap vs. 218 max legal moves, `assert` & `-DNDEBUG`)
    - Hybrid `Board` (`pieces_[12]` + occupancy caches + `mailbox_[64]`) & `is_square_attacked`
    - FEN parser (`load_fen`) & serializer (`to_fen`)
+5. **[Phase 5: Make / Unmake Moves & Zobrist Hashing](phase5-make-unmake-zobrist.md)**
+   - Zobrist keys (792 facts), why XOR, incremental hash vs. `compute_hash()`, collisions
+   - `make_move()` order of operations, pseudo-legal vs. legal, castling through check
+   - `sq ^ 8` en passant trick & branchless `CASTLING_MASKS[from] & CASTLING_MASKS[to]`
+   - 16-byte `UndoInfo`, `unmake_move()` & copy-make vs. make/unmake measurement
 
 ---
 
@@ -38,4 +43,5 @@ Personal, detailed study notes documenting every concept, mathematical trick, C+
 | [`include/bitboard.h`](../include/bitboard.h) | 64-bit primitives & debugger | `square_bb`, `get_bit`, `set_bit`, `clear_bit`, `toggle_bit`, `count_bits`, `get_lsb`, `pop_lsb`, `print_bitboard` |
 | [`include/attacks.h`](../include/attacks.h) | Compile-time Leapers & Magic Sliders | `knight_attacks`, `king_attacks`, `pawn_attacks`, `rook_attacks`, `bishop_attacks`, `queen_attacks` |
 | [`include/move.h`](../include/move.h) | 2-byte `Move` & stack `MoveList` | `MoveFlag`, `Move`, `MOVE_NONE`, `MoveList` |
-| [`include/board.h`](../include/board.h) | Hybrid board state, attacks & FEN | `CastlingRight`, `STARTPOS_FEN`, `Board`, `is_square_attacked`, `is_in_check`, `load_fen`, `to_fen` |
+| [`include/zobrist.h`](../include/zobrist.h) | Compile-time Zobrist keys | `ZobristKeys`, `ZOBRIST` |
+| [`include/board.h`](../include/board.h) | Hybrid board state, attacks, FEN & make/unmake | `CastlingRight`, `STARTPOS_FEN`, `UndoInfo`, `Board`, `is_square_attacked`, `is_in_check`, `hash`, `make_move`, `unmake_move`, `load_fen`, `to_fen` |
